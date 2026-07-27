@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Communication Waveform Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>⚡ Digital Waveform Simulator</h1>
+            <p>Fast, interactive visualization of digital communication modulation</p>
+        </header>
+
+        <nav class="navbar">
+            <button class="nav-btn active" data-section="home">Home</button>
+            <button class="nav-btn" data-section="ask">ASK</button>
+            <button class="nav-btn" data-section="psk">PSK</button>
+            <button class="nav-btn" data-section="qam">QAM</button>
+            <button class="nav-btn" data-section="fsk">FSK</button>
+            <button class="nav-btn" data-section="ofdm">OFDM</button>
+            <button class="nav-btn" data-section="theory">Theory</button>
+        </nav>
+
+        <main class="content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="intro-section">
+                    <h2>Welcome to the Waveform Simulator</h2>
+                    <p>Lightning-fast visualization of digital communication modulation techniques.</p>
+                    
+                    <div class="features">
+                        <div class="feature-card">
+                            <h3>⚡ ASK</h3>
+                            <p>Amplitude Shift Keying</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📍 PSK</h3>
+                            <p>Phase Shift Keying</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📊 QAM</h3>
+                            <p>Quadrature Amplitude Modulation</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔊 FSK</h3>
+                            <p>Frequency Shift Keying</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>〰️ OFDM</h3>
+                            <p>Multi-carrier Modulation</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📚 Theory</h3>
+                            <p>Math & References</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ASK Section -->
+            <section id="ask" class="section">
+                <h2>ASK - Amplitude Shift Keying</h2>
+                <div class="controls">
+                    <label>Carrier Freq (Hz):</label>
+                    <input type="range" id="ask-freq" min="1" max="20" value="5" class="slider">
+                    <span id="ask-freq-value">5</span> Hz
+                    
+                    <label>Amplitude:</label>
+                    <input type="range" id="ask-amp" min="0.5" max="2" step="0.1" value="1" class="slider">
+                    <span id="ask-amp-value">1</span>
+                    
+                    <label>Bits:</label>
+                    <input type="text" id="ask-bits" value="10110101" placeholder="Binary">
+                </div>
+                <canvas id="ask-canvas" width="800" height="300"></canvas>
+                <div class="info">
+                    <p><strong>Formula:</strong> s(t) = A·b(t)·cos(2πf<sub>c</sub>t)</p>
+                </div>
+            </section>
+
+            <!-- PSK Section -->
+            <section id="psk" class="section">
+                <h2>PSK - Phase Shift Keying</h2>
+                <div class="controls">
+                    <label>Type:</label>
+                    <select id="psk-type">
+                        <option value="bpsk">BPSK</option>
+                        <option value="qpsk">QPSK</option>
+                        <option value="8psk">8-PSK</option>
+                    </select>
+                    
+                    <label>Carrier Freq (Hz):</label>
+                    <input type="range" id="psk-freq" min="1" max="20" value="5" class="slider">
+                    <span id="psk-freq-value">5</span> Hz
+                    
+                    <label>Amplitude:</label>
+                    <input type="range" id="psk-amp" min="0.5" max="2" step="0.1" value="1" class="slider">
+                    <span id="psk-amp-value">1</span>
+                </div>
+                <canvas id="psk-canvas" width="800" height="300"></canvas>
+                <div id="psk-constellation" class="constellation"></div>
+            </section>
+
+            <!-- QAM Section -->
+            <section id="qam" class="section">
+                <h2>QAM - Quadrature Amplitude Modulation</h2>
+                <div class="controls">
+                    <label>Type:</label>
+                    <select id="qam-type">
+                        <option value="16qam">16-QAM</option>
+                        <option value="64qam">64-QAM</option>
+                        <option value="256qam">256-QAM</option>
+                    </select>
+                    
+                    <label>Carrier Freq (Hz):</label>
+                    <input type="range" id="qam-freq" min="1" max="20" value="5" class="slider">
+                    <span id="qam-freq-value">5</span> Hz
+                    
+                    <label>Amplitude:</label>
+                    <input type="range" id="qam-amp" min="0.5" max="2" step="0.1" value="1" class="slider">
+                    <span id="qam-amp-value">1</span>
+                </div>
+                <canvas id="qam-canvas" width="800" height="300"></canvas>
+                <div id="qam-constellation" class="constellation"></div>
+            </section>
+
+            <!-- FSK Section -->
+            <section id="fsk" class="section">
+                <h2>FSK - Frequency Shift Keying</h2>
+                <div class="controls">
+                    <label>Type:</label>
+                    <select id="fsk-type">
+                        <option value="bfsk">BFSK</option>
+                        <option value="4fsk">4-FSK</option>
+                    </select>
+                    
+                    <label>Carrier Freq (Hz):</label>
+                    <input type="range" id="fsk-freq" min="1" max="10" value="5" class="slider">
+                    <span id="fsk-freq-value">5</span> Hz
+                    
+                    <label>Freq Deviation (Hz):</label>
+                    <input type="range" id="fsk-dev" min="1" max="10" value="3" class="slider">
+                    <span id="fsk-dev-value">3</span> Hz
+                </div>
+                <canvas id="fsk-canvas" width="800" height="300"></canvas>
+            </section>
+
+            <!-- OFDM Section -->
+            <section id="ofdm" class="section">
+                <h2>OFDM - Orthogonal Frequency Division Multiplexing</h2>
+                <div class="controls">
+                    <label>Subcarriers:</label>
+                    <input type="range" id="ofdm-carriers" min="4" max="64" step="4" value="16" class="slider">
+                    <span id="ofdm-carriers-value">16</span>
+                    
+                    <label>Spacing (Hz):</label>
+                    <input type="range" id="ofdm-spacing" min="1" max="5" value="2" class="slider">
+                    <span id="ofdm-spacing-value">2</span> Hz
+                </div>
+                <canvas id="ofdm-canvas" width="800" height="300"></canvas>
+                <div id="ofdm-spectrum" class="spectrum"></div>
+            </section>
+
+            <!-- Theory Section -->
+            <section id="theory" class="section">
+                <h2>Modulation Comparison</h2>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Technique</th>
+                        <th>Bits/Symbol</th>
+                        <th>Efficiency</th>
+                        <th>SNR (dB)</th>
+                        <th>Applications</th>
+                    </tr>
+                    <tr>
+                        <td>BPSK</td>
+                        <td>1</td>
+                        <td>1 bit/s/Hz</td>
+                        <td>9.6</td>
+                        <td>Satellite, GPS</td>
+                    </tr>
+                    <tr>
+                        <td>QPSK</td>
+                        <td>2</td>
+                        <td>2 bits/s/Hz</td>
+                        <td>9.6</td>
+                        <td>WiFi, LTE</td>
+                    </tr>
+                    <tr>
+                        <td>16-QAM</td>
+                        <td>4</td>
+                        <td>4 bits/s/Hz</td>
+                        <td>14.5</td>
+                        <td>WiFi, Digital TV</td>
+                    </tr>
+                    <tr>
+                        <td>64-QAM</td>
+                        <td>6</td>
+                        <td>6 bits/s/Hz</td>
+                        <td>20.7</td>
+                        <td>Cable, LTE</td>
+                    </tr>
+                    <tr>
+                        <td>BFSK</td>
+                        <td>1</td>
+                        <td>0.5 bits/s/Hz</td>
+                        <td>13</td>
+                        <td>FSK modems</td>
+                    </tr>
+                    <tr>
+                        <td>OFDM</td>
+                        <td>Variable</td>
+                        <td>High</td>
+                        <td>Variable</td>
+                        <td>4G/5G, WiFi6</td>
+                    </tr>
+                </table>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Waveform Simulator | Ultra-fast Canvas Rendering</p>
+        </footer>
+    </div>
+
+    <script src="simulator.js"></script>
+</body>
+</html>
